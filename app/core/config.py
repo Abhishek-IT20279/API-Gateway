@@ -12,6 +12,12 @@ class Settings(BaseSettings):
     # Rate Limiting
     RATE_LIMIT_REQUESTS: int = 100
     RATE_LIMIT_WINDOW: int = 60  # seconds
+    # Algorithm: "fixed" or "sliding"
+    RATE_LIMIT_ALGORITHM: str = "fixed"
+    
+    # Redis Settings
+    REDIS_HOST: str = "localhost"
+    REDIS_PORT: int = 6379
     
     # Routing Configuration
     # Mapping path prefixes to target host URLs

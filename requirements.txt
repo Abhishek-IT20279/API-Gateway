@@ -8,3 +8,5 @@ pytest
 pytest-asyncio
 pytest-httpx
 python-dotenv
+redis
+hiredis
