@@ -7,8 +7,15 @@ services:
     environment:
       - APP_NAME=Mini API Gateway
       - API_KEY=super-secret-key
+      - REDIS_HOST=localhost
+      - REDIS_PORT=6379
 
   httpbin:
     image: kennethreitz/httpbin
     container_name: httpbin
+    network_mode: host
+
+  redis:
+    image: redis:alpine
+    container_name: redis
     network_mode: host

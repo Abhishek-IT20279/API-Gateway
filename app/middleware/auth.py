@@ -5,8 +5,8 @@ from app.core.config import settings
 
 class AuthMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
-        # Allow access to root endpoint without auth
-        if request.url.path == "/":
+        # Allow access to root and dashboard without auth
+        if request.url.path in ["/", "/debug/dashboard"]:
             return await call_next(request)
             
         # Check for X-API-Key header

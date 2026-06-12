@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import JSONResponse
 from app.routes.gateway import router as gateway_router
+from app.routes.debug import router as debug_router
 from app.middleware.logger import LoggingMiddleware
 from app.middleware.auth import AuthMiddleware
 from app.middleware.rate_limiter import RateLimiterMiddleware
@@ -9,22 +10,22 @@ from app.core.config import settings
 def create_app():
     app = FastAPI(title=settings.APP_NAME)
 
-    # Register Middleware (Note the order: Lifo)
-    # Execution order: RateLimiter -> Auth -> Logger -> Forwarding
+    # Register Middleware
     app.add_middleware(LoggingMiddleware)
     app.add_middleware(AuthMiddleware)
     app.add_middleware(RateLimiterMiddleware)
 
-    # Root endpoint for health checks or gateway info
+    # Root endpoint
     @app.get("/")
     async def root():
         return {
             "message": f"Welcome to {settings.APP_NAME}",
             "status": "Running",
-            "configured_routes": list(settings.ROUTES.keys())
+            "configured_routes": list(settings.ROUTES.keys()) + ["/debug/dashboard"]
         }
 
-    # Include Gateway Routes
+    # Include Routes
+    app.include_router(debug_router)
     app.include_router(gateway_router)
 
     # Custom Error Handler

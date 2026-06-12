@@ -10,22 +10,26 @@ graph TD
     
     subgraph "Gateway Pipeline"
         Gateway --> RM[Rate Limiter Middleware]
+        RM --> Redis[(Redis State)]
         RM --> AM[Auth Middleware]
         AM --> LM[Logging Middleware]
         LM --> RS[Routing Service]
     end
     
-    RS -->|Forward| Service1[httpbin.org]
-    RS -->|Forward| Service2[Mock Backend]
+    RS -->|Forward| Service1[Local httpbin]
+    RS -->|Forward| Service2[Debug Dashboard]
 ```
 
 ## Features
 
-- **Request Routing**: Dynamically routes requests based on path prefixes to target services.
-- **Authentication**: Validates `X-API-Key` header for all requests except root.
-- **Rate Limiting**: Fixed-window in-memory rate limiting (100 req/60s).
-- **Logging**: Comprehensive request logging (method, path, status, latency).
-- **Error Handling**: Graceful handling of 404 (Route Not Found), 401 (Unauthorized), 429 (Too Many Requests), and 500 (Internal Errors).
+- **Request Routing**: Dynamically routes requests to target services.
+- **Authentication**: Validates `X-API-Key` header.
+- **Advanced Rate Limiting**:
+    - **Redis-backed**: Distributed and scalable.
+    - **Dual Algorithms**: Switch between "Fixed Window" and "Sliding Window Log" via config.
+- **Debug Dashboard**: Internal dashboard at `/debug/dashboard` to test and monitor.
+- **Logging**: Comprehensive request logging.
+- **Error Handling**: Graceful handling of status codes (404, 401, 429, 500).
 
 ## Technical Stack
 
