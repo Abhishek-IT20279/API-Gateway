@@ -1,0 +1,14 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    network_mode: host
+    environment:
+      - APP_NAME=Mini API Gateway
+      - API_KEY=super-secret-key
+
+  httpbin:
+    image: kennethreitz/httpbin
+    container_name: httpbin
+    network_mode: host
